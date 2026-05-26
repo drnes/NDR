@@ -1,0 +1,835 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nestor Del Rosario — Customer Success Leader</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --ink: #1a1814;
+    --ink2: #4a4540;
+    --ink3: #8a847c;
+    --cream: #f7f4ee;
+    --gold: #b8923a;
+    --gold-light: #e8d9b8;
+    --white: #ffffff;
+    --rule: rgba(26,24,20,0.12);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--ink);
+    font-size: 16px;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    position: relative;
+  }
+
+  .hero-left {
+    background: var(--ink);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 80px 64px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-left::before {
+    content: '';
+    position: absolute;
+    top: -120px; left: -120px;
+    width: 400px; height: 400px;
+    border-radius: 50%;
+    border: 1px solid rgba(184,146,58,0.2);
+  }
+
+  .hero-left::after {
+    content: '';
+    position: absolute;
+    bottom: -80px; right: -80px;
+    width: 280px; height: 280px;
+    border-radius: 50%;
+    border: 1px solid rgba(184,146,58,0.15);
+  }
+
+  .eyebrow {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 28px;
+  }
+
+  .hero-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(52px, 6vw, 80px);
+    font-weight: 300;
+    line-height: 1.0;
+    color: var(--white);
+    margin-bottom: 24px;
+  }
+
+  .hero-name span {
+    display: block;
+    font-weight: 600;
+    color: var(--gold);
+  }
+
+  .hero-title {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    font-weight: 300;
+    color: rgba(255,255,255,0.55);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 48px;
+  }
+
+  .hero-links {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .hero-link {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: rgba(255,255,255,0.65);
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 300;
+    transition: color 0.2s;
+  }
+
+  .hero-link:hover { color: var(--gold); }
+
+  .hero-link-dot {
+    width: 4px; height: 4px;
+    background: var(--gold);
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  .hero-right {
+    background: var(--cream);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 80px 64px;
+  }
+
+  .hero-summary {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(20px, 2.2vw, 26px);
+    font-weight: 400;
+    line-height: 1.55;
+    color: var(--ink);
+    margin-bottom: 48px;
+  }
+
+  .hero-summary em {
+    font-style: italic;
+    color: var(--gold);
+  }
+
+  .stats-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: var(--rule);
+    border: 1px solid var(--rule);
+    margin-bottom: 48px;
+  }
+
+  .stat {
+    background: var(--cream);
+    padding: 24px 20px;
+    text-align: center;
+  }
+
+  .stat-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 36px;
+    font-weight: 600;
+    color: var(--gold);
+    line-height: 1;
+    display: block;
+  }
+
+  .stat-label {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink3);
+    margin-top: 6px;
+    display: block;
+  }
+
+  .btn-group { display: flex; gap: 12px; flex-wrap: wrap; }
+
+  .btn {
+    display: inline-block;
+    padding: 13px 28px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border: 1px solid var(--ink);
+    color: var(--ink);
+    background: transparent;
+    cursor: pointer;
+    transition: all 0.25s;
+  }
+
+  .btn:hover {
+    background: var(--ink);
+    color: var(--cream);
+  }
+
+  .btn-gold {
+    background: var(--gold);
+    border-color: var(--gold);
+    color: var(--white);
+  }
+
+  .btn-gold:hover {
+    background: #9a7a2e;
+    border-color: #9a7a2e;
+    color: var(--white);
+  }
+
+  /* ── SECTIONS ── */
+  section { padding: 100px 0; }
+
+  .container { max-width: 1100px; margin: 0 auto; padding: 0 64px; }
+
+  .section-label {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 16px;
+  }
+
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(36px, 4vw, 52px);
+    font-weight: 300;
+    line-height: 1.1;
+    color: var(--ink);
+    margin-bottom: 64px;
+  }
+
+  .rule {
+    width: 40px;
+    height: 1px;
+    background: var(--gold);
+    margin-bottom: 64px;
+  }
+
+  /* ── EXPERIENCE ── */
+  #experience { background: var(--white); }
+
+  .timeline { display: flex; flex-direction: column; gap: 0; }
+
+  .timeline-item {
+    display: grid;
+    grid-template-columns: 200px 1fr;
+    gap: 40px;
+    padding: 40px 0;
+    border-top: 1px solid var(--rule);
+    position: relative;
+  }
+
+  .timeline-item:last-child { border-bottom: 1px solid var(--rule); }
+
+  .timeline-meta {}
+
+  .timeline-period {
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    color: var(--ink3);
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+
+  .timeline-company {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--gold);
+  }
+
+  .timeline-role {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    font-weight: 400;
+    color: var(--ink);
+    margin-bottom: 12px;
+    line-height: 1.2;
+  }
+
+  .timeline-desc {
+    font-size: 14px;
+    font-weight: 300;
+    color: var(--ink2);
+    line-height: 1.7;
+    margin-bottom: 16px;
+  }
+
+  .tag-row { display: flex; flex-wrap: wrap; gap: 6px; }
+
+  .tag {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    border: 1px solid var(--gold-light);
+    color: var(--gold);
+    background: rgba(184,146,58,0.05);
+  }
+
+  /* ── EXPERTISE ── */
+  #expertise { background: var(--cream); }
+
+  .expertise-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: var(--rule);
+    border: 1px solid var(--rule);
+  }
+
+  .expertise-card {
+    background: var(--cream);
+    padding: 40px 32px;
+  }
+
+  .expertise-icon {
+    width: 32px; height: 32px;
+    background: var(--ink);
+    margin-bottom: 20px;
+    display: flex; align-items: center; justify-content: center;
+  }
+
+  .expertise-icon svg { width: 16px; height: 16px; fill: var(--gold); }
+
+  .expertise-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--ink);
+    margin-bottom: 12px;
+  }
+
+  .expertise-desc {
+    font-size: 13px;
+    font-weight: 300;
+    color: var(--ink2);
+    line-height: 1.7;
+  }
+
+  /* ── EDUCATION ── */
+  #education { background: var(--ink); }
+
+  #education .section-title { color: var(--white); }
+
+  .edu-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 32px;
+  }
+
+  .edu-card {
+    border-top: 1px solid rgba(184,146,58,0.4);
+    padding-top: 24px;
+  }
+
+  .edu-degree {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--gold);
+    margin-bottom: 6px;
+  }
+
+  .edu-school {
+    font-size: 13px;
+    font-weight: 300;
+    color: rgba(255,255,255,0.55);
+  }
+
+  /* ── CONTACT ── */
+  #contact { background: var(--gold); }
+
+  #contact .section-title { color: var(--white); }
+  #contact .section-label { color: rgba(255,255,255,0.7); }
+
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 64px;
+    align-items: center;
+  }
+
+  .contact-tagline {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(28px, 3vw, 40px);
+    font-weight: 300;
+    color: var(--white);
+    line-height: 1.3;
+  }
+
+  .contact-details { display: flex; flex-direction: column; gap: 20px; }
+
+  .contact-item {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    text-decoration: none;
+    color: var(--white);
+    transition: opacity 0.2s;
+  }
+
+  .contact-item:hover { opacity: 0.8; }
+
+  .contact-item-label {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    opacity: 0.65;
+    display: block;
+    margin-bottom: 2px;
+  }
+
+  .contact-item-value {
+    font-size: 15px;
+    font-weight: 400;
+  }
+
+  .contact-icon {
+    width: 40px; height: 40px;
+    border: 1px solid rgba(255,255,255,0.4);
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .contact-icon svg { width: 16px; height: 16px; fill: white; }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    padding: 20px 64px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: rgba(247,244,238,0.92);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid transparent;
+    transition: border-color 0.3s;
+  }
+
+  nav.scrolled { border-color: var(--rule); }
+
+  .nav-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--ink);
+    text-decoration: none;
+    letter-spacing: 0.04em;
+  }
+
+  .nav-logo span { color: var(--gold); }
+
+  .nav-links { display: flex; gap: 32px; list-style: none; }
+
+  .nav-links a {
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: var(--ink2);
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--gold); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--ink);
+    padding: 32px 64px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .footer-copy {
+    font-size: 12px;
+    color: rgba(255,255,255,0.3);
+    font-weight: 300;
+  }
+
+  .footer-loc {
+    font-size: 12px;
+    color: rgba(255,255,255,0.3);
+    font-weight: 300;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .hero-left > * { animation: fadeUp 0.7s ease both; }
+  .eyebrow { animation-delay: 0.1s; }
+  .hero-name { animation-delay: 0.25s; }
+  .hero-title { animation-delay: 0.35s; }
+  .hero-links { animation-delay: 0.45s; }
+
+  .hero-right > * { animation: fadeUp 0.7s ease both; }
+  .hero-summary { animation-delay: 0.5s; }
+  .stats-row { animation-delay: 0.6s; }
+  .btn-group { animation-delay: 0.7s; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 860px) {
+    nav { padding: 16px 24px; }
+    .nav-links { display: none; }
+    .hero { grid-template-columns: 1fr; min-height: auto; }
+    .hero-left { padding: 100px 32px 60px; }
+    .hero-right { padding: 60px 32px 80px; }
+    section { padding: 64px 0; }
+    .container { padding: 0 24px; }
+    .timeline-item { grid-template-columns: 1fr; gap: 8px; }
+    .expertise-grid { grid-template-columns: 1fr; }
+    .edu-grid { grid-template-columns: 1fr; }
+    .contact-grid { grid-template-columns: 1fr; gap: 32px; }
+    footer { flex-direction: column; gap: 8px; text-align: center; padding: 24px; }
+    .stats-row { grid-template-columns: repeat(3, 1fr); }
+  }
+</style>
+</head>
+<body>
+
+<nav id="nav">
+  <a href="#" class="nav-logo">N<span>.</span>Del Rosario</a>
+  <ul class="nav-links">
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#expertise">Expertise</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-left">
+    <p class="eyebrow">Customer Success Leader</p>
+    <h1 class="hero-name">Nestor<span>Del Rosario</span></h1>
+    <p class="hero-title">Coquitlam, BC &nbsp;·&nbsp; Available for new opportunities</p>
+    <div class="hero-links">
+      <a href="tel:2369999533" class="hero-link">
+        <span class="hero-link-dot"></span>
+        236-999-9533
+      </a>
+      <a href="mailto:nestor.jr@me.com" class="hero-link">
+        <span class="hero-link-dot"></span>
+        Nestor.jr@me.com
+      </a>
+      <a href="https://linkedin.com" class="hero-link" target="_blank">
+        <span class="hero-link-dot"></span>
+        LinkedIn Profile
+      </a>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <p class="hero-summary">
+      I turn frontline customer service into a powerful driver of <em>operational efficiency</em> — connecting service excellence with measurable organizational growth.
+    </p>
+    <div class="stats-row">
+      <div class="stat">
+        <span class="stat-num">20+</span>
+        <span class="stat-label">Years in IT & CS</span>
+      </div>
+      <div class="stat">
+        <span class="stat-num">120</span>
+        <span class="stat-label">Direct reports led</span>
+      </div>
+      <div class="stat">
+        <span class="stat-num">5K+</span>
+        <span class="stat-label">Agents overseen</span>
+      </div>
+    </div>
+    <div class="btn-group">
+      <a href="#contact" class="btn btn-gold">Get in touch</a>
+      <a href="#experience" class="btn">View experience</a>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="container">
+    <p class="section-label">Career History</p>
+    <h2 class="section-title">Professional Experience</h2>
+
+    <div class="timeline">
+
+      <div class="timeline-item">
+        <div class="timeline-meta">
+          <p class="timeline-period">Feb 2025 – Present</p>
+          <p class="timeline-company">Ironman Contracting</p>
+        </div>
+        <div>
+          <h3 class="timeline-role">Head of Customer Success</h3>
+          <p class="timeline-desc">Led delivery of high-quality stakeholder services and designed comprehensive service standards, workflows, and procedures for operational excellence. Served as final escalation point for complex issues, championed technology modernization, and managed successful brand repositioning of two major Vancouver restaurants.</p>
+          <div class="tag-row">
+            <span class="tag">Escalation Management</span>
+            <span class="tag">KPI Development</span>
+            <span class="tag">Brand Repositioning</span>
+            <span class="tag">Technology Implementation</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-meta">
+          <p class="timeline-period">May 2023 – Feb 2025</p>
+          <p class="timeline-company">Stormtech Performance</p>
+        </div>
+        <div>
+          <h3 class="timeline-role">Customer Service Manager</h3>
+          <p class="timeline-desc">Overhauled a failing BPO partnership — reducing error rates from 80% to under 10% in three months. Directed a high-performing bilingual team for B2B clients across North American and European markets. Architected Salesforce customizations enabling advanced analytics and real-time reporting.</p>
+          <div class="tag-row">
+            <span class="tag">BPO Recovery</span>
+            <span class="tag">Salesforce</span>
+            <span class="tag">Confluence SOPs</span>
+            <span class="tag">Global Fulfillment</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-meta">
+          <p class="timeline-period">Jun 2017 – May 2023</p>
+          <p class="timeline-company">TeamVan Outsourcing</p>
+        </div>
+        <div>
+          <h3 class="timeline-role">Director of Customer Service</h3>
+          <p class="timeline-desc">Managed all B2B client interactions from acquisition through implementation. Deployed IVR, Voice Recognition, and Queue Call Back technologies. Reduced wait times from 60 minutes to 30 seconds and abandoned call rates from 35% to under 5% through root cause analysis and workforce restructuring.</p>
+          <div class="tag-row">
+            <span class="tag">Workforce Management</span>
+            <span class="tag">Capacity Planning</span>
+            <span class="tag">CSAT Improvement</span>
+            <span class="tag">Predictive Modeling</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-meta">
+          <p class="timeline-period">Apr 2013 – Jun 2017</p>
+          <p class="timeline-company">Organogold Enterprises</p>
+        </div>
+        <div>
+          <h3 class="timeline-role">Director, Customer Support & Operations</h3>
+          <p class="timeline-desc">Transitioned eight international support centres to cloud-based ACD systems. Introduced new service verticals — chat, SMS, social media, and forum support — expanding revenue streams. Developed leadership succession plans through skill gap analysis and customized training programs.</p>
+          <div class="tag-row">
+            <span class="tag">Cloud ACD</span>
+            <span class="tag">Succession Planning</span>
+            <span class="tag">Multichannel CX</span>
+            <span class="tag">International Ops</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-meta">
+          <p class="timeline-period">Dec 2005 – Apr 2013</p>
+          <p class="timeline-company">DELL International & ACS</p>
+        </div>
+        <div>
+          <h3 class="timeline-role">Program & Queue Manager</h3>
+          <p class="timeline-desc">Managed training and quality operations for B2B and B2C computer and server support at DELL International, and led telecommunications and technical support outsourcing at Advanced Contact Solutions.</p>
+          <div class="tag-row">
+            <span class="tag">Training & Quality</span>
+            <span class="tag">Technical Support</span>
+            <span class="tag">Telco Operations</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- EXPERTISE -->
+<section id="expertise">
+  <div class="container">
+    <p class="section-label">Core Competencies</p>
+    <h2 class="section-title">Areas of Expertise</h2>
+    <div class="expertise-grid">
+
+      <div class="expertise-card">
+        <div class="expertise-icon">
+          <svg viewBox="0 0 16 16"><path d="M8 1a7 7 0 100 14A7 7 0 008 1zM2 8a6 6 0 1112 0A6 6 0 012 8z"/><path d="M8 4v4l3 1.5-.5 1L7 9V4h1z"/></svg>
+        </div>
+        <h3 class="expertise-title">Service Desk Leadership</h3>
+        <p class="expertise-desc">Strategic management of large-scale service desk operations — including ITIL methodology, SLA governance, incident escalation, and cross-functional team oversight across 24/7 environments.</p>
+      </div>
+
+      <div class="expertise-card">
+        <div class="expertise-icon">
+          <svg viewBox="0 0 16 16"><path d="M1 3h14v10H1V3zm1 1v8h12V4H2zm2 2h8v1H4V6zm0 3h5v1H4V9z"/></svg>
+        </div>
+        <h3 class="expertise-title">Workforce Planning & Analytics</h3>
+        <p class="expertise-desc">Capacity planning, forecast modeling, and staffing optimization at scale. Proficient in Power BI, Salesforce, Jira, and Zendesk — translating data into actionable business recommendations.</p>
+      </div>
+
+      <div class="expertise-card">
+        <div class="expertise-icon">
+          <svg viewBox="0 0 16 16"><path d="M2 12L6 6l3 4 2-2 3 4H2z"/></svg>
+        </div>
+        <h3 class="expertise-title">Process Improvement</h3>
+        <p class="expertise-desc">Root cause analysis, predictive modeling, and technology deployment to eliminate friction. Proven track record: error rates reduced from 80% to &lt;10%, wait times from 60 min to 30 sec.</p>
+      </div>
+
+      <div class="expertise-card">
+        <div class="expertise-icon">
+          <svg viewBox="0 0 16 16"><path d="M8 2l1.5 4.5H14l-3.7 2.7 1.4 4.3L8 11 4.3 13.5l1.4-4.3L2 6.5h4.5z"/></svg>
+        </div>
+        <h3 class="expertise-title">Customer Experience Strategy</h3>
+        <p class="expertise-desc">End-to-end CX design across B2B and B2C environments. Expertise in multichannel deployment — IVR, voice recognition, SMS, social media — with consistent CSAT and NPS improvement.</p>
+      </div>
+
+      <div class="expertise-card">
+        <div class="expertise-icon">
+          <svg viewBox="0 0 16 16"><path d="M4 6h8v1H4zm0 3h8v1H4zm-2-7h12a1 1 0 011 1v10a1 1 0 01-1 1H2a1 1 0 01-1-1V3a1 1 0 011-1zm0 1v10h12V3H2z"/></svg>
+        </div>
+        <h3 class="expertise-title">P&L & Vendor Management</h3>
+        <p class="expertise-desc">Budget ownership, contract negotiation, and BPO oversight. Recovered capital through performance audits and aligned vendor delivery to rigorous operational KPIs.</p>
+      </div>
+
+      <div class="expertise-card">
+        <div class="expertise-icon">
+          <svg viewBox="0 0 16 16"><path d="M8 1a3 3 0 100 6A3 3 0 008 1zM6 4a2 2 0 114 0 2 2 0 01-4 0zm7 9a1 1 0 00-1-1H4a1 1 0 00-1 1v1h10v-1z"/></svg>
+        </div>
+        <h3 class="expertise-title">Team Development & Culture</h3>
+        <p class="expertise-desc">Talent acquisition, succession planning, and leadership development across multilingual, cross-functional teams. English, Filipino, and Spanish speaker — fluent in building inclusive, high-performance cultures.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education">
+  <div class="container">
+    <p class="section-label">Credentials</p>
+    <h2 class="section-title">Education</h2>
+    <div class="edu-grid">
+      <div class="edu-card">
+        <p class="edu-degree">BS Industrial Psychology</p>
+        <p class="edu-school">Adventist University / De La Salle University</p>
+      </div>
+      <div class="edu-card">
+        <p class="edu-degree">MBA</p>
+        <p class="edu-school">De La Salle University</p>
+      </div>
+      <div class="edu-card">
+        <p class="edu-degree">PRINCE2 / PMP</p>
+        <p class="edu-school">Project Management Certification</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="container">
+    <p class="section-label">Let's Connect</p>
+    <div class="contact-grid">
+      <div>
+        <h2 class="contact-tagline">Ready to bring your customer operations to the next level?</h2>
+      </div>
+      <div class="contact-details">
+        <a href="tel:2369999533" class="contact-item">
+          <div class="contact-icon">
+            <svg viewBox="0 0 16 16"><path d="M3.5 1A1.5 1.5 0 002 2.5V3c0 5.799 4.701 10.5 10.5 10.5h.5a1.5 1.5 0 001.5-1.5v-1.5a1 1 0 00-.684-.949l-2.5-.833a1 1 0 00-1.09.31l-.7.875A7.503 7.503 0 016.098 6.474l.875-.7a1 1 0 00.31-1.09l-.833-2.5A1 1 0 005.5 1H3.5z"/></svg>
+          </div>
+          <div>
+            <span class="contact-item-label">Phone</span>
+            <span class="contact-item-value">236-999-9533</span>
+          </div>
+        </a>
+        <a href="mailto:nestor.jr@me.com" class="contact-item">
+          <div class="contact-icon">
+            <svg viewBox="0 0 16 16"><path d="M2 4a1 1 0 011-1h10a1 1 0 011 1v8a1 1 0 01-1 1H3a1 1 0 01-1-1V4zm1 0v.511l5 3.124 5-3.124V4H3zm0 1.489V12h10V5.489L8 8.613 3 5.489z"/></svg>
+          </div>
+          <div>
+            <span class="contact-item-label">Email</span>
+            <span class="contact-item-value">Nestor.jr@me.com</span>
+          </div>
+        </a>
+        <div class="contact-item">
+          <div class="contact-icon">
+            <svg viewBox="0 0 16 16"><path d="M8 1a4.5 4.5 0 100 9A4.5 4.5 0 008 1zM4.5 5.5a3.5 3.5 0 117 0 3.5 3.5 0 01-7 0zM1 14s1-1 7-1 7 1 7 1H1z"/></svg>
+          </div>
+          <div>
+            <span class="contact-item-label">Location</span>
+            <span class="contact-item-value">Coquitlam, BC, Canada</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p class="footer-copy">© 2026 Nestor Del Rosario. All rights reserved.</p>
+  <p class="footer-loc">Coquitlam · BC · Canada</p>
+</footer>
+
+<script>
+  const nav = document.getElementById('nav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 20);
+  });
+</script>
+
+</body>
+</html>
